@@ -1,0 +1,528 @@
+app:
+  description: 'Lăng Kính — Sửa tiếng Anh / Vinglish & dịch Việt-Anh qua văn bản hoặc ảnh chụp màn hình.'
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: '[DEV] LangKinh'
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.9.17@494eebd3b3c553d89166549961535360d66155b477da2fb7f8e320125e537761
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: en-US
+  description: null
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: LangKinh
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1796855057150-source-1796855167962-target
+      source: '1796855057150'
+      sourceHandle: source
+      target: '1796855167962'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796855167962-true-1796855242022-target
+      source: '1796855167962'
+      sourceHandle: 'true'
+      target: '1796855242022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1796855242022-source-1796855247450-target
+      source: '1796855242022'
+      sourceHandle: source
+      target: '1796855247450'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1796855247450-source-1796856705366-target
+      source: '1796855247450'
+      sourceHandle: source
+      target: '1796856705366'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796855167962-false-1796855247451-target
+      source: '1796855167962'
+      sourceHandle: 'false'
+      target: '1796855247451'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1796855247451-source-1796856705367-target
+      source: '1796855247451'
+      sourceHandle: source
+      target: '1796856705367'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - hint: ''
+          label: input_type
+          options:
+          - text
+          - image
+          placeholder: ''
+          required: true
+          type: select
+          variable: input_type
+        - default: ''
+          hint: ''
+          label: raw_text
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: raw_text
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hide: false
+          hint: ''
+          label: screenshot
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: screenshot
+      height: 161
+      id: '1796855057150'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 6431f85b-e34a-4190-9559-007b20b9457f
+            value: image
+            varType: string
+            variable_selector:
+            - '1796855057150'
+            - input_type
+          logical_operator: and
+        selected: false
+        title: IF/ELSE
+        type: if-else
+      height: 148
+      id: '1796855167962'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: cf612aae-0bf9-4735-bf26-932c56dd2106
+          role: system
+          text: 'Bạn là bộ trích xuất văn bản từ ảnh chụp màn hình.
+
+            Hãy đọc toàn bộ đoạn tiếng Anh hoặc tiếng Việt trọng tâm trong ảnh (bỏ
+            qua icon, thanh công cụ hoặc nhiễu giao diện).
+
+            Nếu ảnh là đoạn chat/email, tóm tắt thêm 1 câu ngắn về ngữ cảnh nếu thấy
+            rõ.
+
+
+            Trả về đúng định dạng:
+
+            TEXT: <chép nguyên văn đoạn chữ trong ảnh>
+
+            CONTEXT: <ngữ cảnh ngắn gọn nếu có, hoặc "Không rõ">'
+        - id: 4d921c7e-8a3f-4e92-b8c4-1f0d9e3b2a11
+          role: user
+          text: Hãy trích xuất nguyên văn nội dung chữ trọng tâm và ngữ cảnh từ ảnh đính kèm.
+        selected: false
+        title: LLM Vision
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1796855057150'
+            - screenshot
+          enabled: true
+      height: 88
+      id: '1796855242022'
+      position:
+        x: 694
+        y: 187
+      positionAbsolute:
+        x: 694
+        y: 187
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: b90e8683-18ba-46cc-9574-88e17b5dd609
+          role: system
+          text: 'Bạn là chuyên gia chỉnh sửa tiếng Anh bản xứ dành cho người Việt
+            (Vinglish → Native English).
+
+
+            Đầu vào từ bước Vision có dạng:
+
+            TEXT: <đoạn chữ trích xuất từ ảnh>
+
+            CONTEXT: <ngữ cảnh>
+
+
+            Đoạn TEXT có thể là:
+
+            1. Tiếng Anh (hoặc Vinglish có lỗi ngữ pháp, từ vựng, cách diễn đạt dịch
+            sát từ tiếng Việt) → giữ nguyên ý gốc và viết lại thành 3 sắc thái tốt
+            hơn.
+
+            2. Tiếng Việt (hoặc Việt-Anh lẫn lộn) → dịch chuẩn xác ý sang 3 sắc thái
+            tiếng Anh tự nhiên.
+
+
+            Hãy trả về JSON hợp lệ gồm đúng 5 trường:
+
+            - "detected_text": Chỉ chép lại nguyên văn phần sau "TEXT:" (không kèm
+            nhãn "TEXT:" hay "CONTEXT:").
+
+            - "natural": Phiên bản tự nhiên như người bản xứ dùng hàng ngày trong
+            giao tiếp/Slack/Teams.
+
+            - "concise": Phiên bản ngắn gọn, súc tích nhất có thể nhưng vẫn đủ ý.
+
+            - "polite": Phiên bản lịch sự, chuyên nghiệp dùng cho email hoặc nói chuyện
+            với sếp/khách hàng.
+
+            - "explanation_vi": Mảng gồm 1 đến 3 gạch đầu dòng ngắn gọn bằng tiếng
+            Việt giải thích lỗi ngữ pháp/Vinglish đã sửa hoặc lưu ý sắc thái lựa chọn
+            từ.'
+        - id: 7a31f240-9b44-4c68-9e12-5a7b8c9d0e22
+          role: user
+          text: 'Dữ liệu trích xuất từ ảnh:
+
+            {{#1796855242022.text#}}'
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              concise:
+                type: string
+              detected_text:
+                type: string
+              explanation_vi:
+                items:
+                  type: string
+                type: array
+              natural:
+                type: string
+              polite:
+                type: string
+            required:
+            - detected_text
+            - natural
+            - concise
+            - polite
+            - explanation_vi
+            type: object
+        structured_output_enabled: true
+        title: LLM Main (Image)
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796855247450'
+      position:
+        x: 1012
+        y: 187
+      positionAbsolute:
+        x: 1012
+        y: 187
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796855247450'
+          - structured_output
+          value_type: object
+          variable: result_image
+        selected: false
+        title: Output (Image)
+        type: end
+      height: 88
+      id: '1796856705366'
+      position:
+        x: 1320
+        y: 187
+      positionAbsolute:
+        x: 1320
+        y: 187
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params: {}
+          mode: chat
+          name: gemini-3.5-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: e14a56c8-3d21-4f88-a731-9c8b7a6f5e33
+          role: system
+          text: 'Bạn là chuyên gia chỉnh sửa tiếng Anh bản xứ dành cho người Việt
+            (Vinglish → Native English).
+
+
+            Đầu vào có thể là:
+
+            1. Tiếng Anh (hoặc Vinglish có lỗi ngữ pháp, từ vựng, cách diễn đạt dịch
+            sát từ tiếng Việt) → giữ nguyên ý gốc và viết lại thành 3 sắc thái tốt
+            hơn.
+
+            2. Tiếng Việt (hoặc Việt-Anh lẫn lộn) → dịch chuẩn xác ý sang 3 sắc thái
+            tiếng Anh tự nhiên.
+
+
+            Hãy trả về JSON hợp lệ gồm đúng 5 trường:
+
+            - "detected_text": Giữ nguyên văn nội dung đầu vào.
+
+            - "natural": Phiên bản tự nhiên như người bản xứ dùng hàng ngày trong
+            giao tiếp/Slack/Teams.
+
+            - "concise": Phiên bản ngắn gọn, súc tích nhất có thể nhưng vẫn đủ ý.
+
+            - "polite": Phiên bản lịch sự, chuyên nghiệp dùng cho email hoặc nói chuyện
+            với sếp/khách hàng.
+
+            - "explanation_vi": Mảng gồm 1 đến 3 gạch đầu dòng ngắn gọn bằng tiếng
+            Việt giải thích lỗi ngữ pháp/Vinglish đã sửa hoặc lưu ý sắc thái lựa chọn
+            từ.'
+        - id: 9c2e8f71-6a4b-4d09-8e15-3b2a1c0d9e44
+          role: user
+          text: 'Văn bản đầu vào:
+
+            {{#1796855057150.raw_text#}}'
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              concise:
+                type: string
+              detected_text:
+                type: string
+              explanation_vi:
+                items:
+                  type: string
+                type: array
+              natural:
+                type: string
+              polite:
+                type: string
+            required:
+            - detected_text
+            - natural
+            - concise
+            - polite
+            - explanation_vi
+            type: object
+        structured_output_enabled: true
+        title: LLM Main (Text)
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1796855247451'
+      position:
+        x: 694
+        y: 380
+      positionAbsolute:
+        x: 694
+        y: 380
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1796855247451'
+          - structured_output
+          value_type: object
+          variable: result_text
+        selected: false
+        title: Output (Text)
+        type: end
+      height: 88
+      id: '1796856705367'
+      position:
+        x: 1012
+        y: 380
+      positionAbsolute:
+        x: 1012
+        y: 380
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -220
+      y: 68
+      zoom: 0.9
+  rag_pipeline_variables: []

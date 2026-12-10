@@ -1,0 +1,15 @@
+# Rust build artifacts
+/target
+*.pdb
+
+# Logs & local user config (may contain API keys)
+*.log
+config.toml
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.tmp
